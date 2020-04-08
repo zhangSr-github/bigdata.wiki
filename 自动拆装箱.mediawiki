@@ -1,0 +1,15 @@
+我们有以下自动拆装箱的代码：
+    public static  void main(String[]args){
+        Integer integer=1; //装箱
+        int i=integer; //拆箱
+    }
+
+对以上代码进行反编译后可以得到以下代码：
+    public static  void main(String[]args){
+        Integer integer=Integer.valueOf(1); 
+        int i=integer.intValue(); 
+    }
+
+从上面反编译后的代码可以看出，int的自动装箱都是通过Integer.valueOf()方法来实现的，Integer的自动拆箱都是通过integer.intValue来实现的。如果读者感兴趣，可以试着将八种类型都反编译一遍 ，你会发现以下规律：
+
+自动装箱都是通过包装类的valueOf()方法来实现的.自动拆箱都是通过包装类对象的xxxValue()来实现的。
